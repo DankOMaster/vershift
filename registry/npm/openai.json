@@ -1,0 +1,21 @@
+{
+  "ecosystem": "npm",
+  "package": "openai",
+  "displayName": "OpenAI Node SDK",
+  "versionRange": ">=4.0.0",
+  "fromVersion": "3.x",
+  "toVersion": "4.x+",
+  "docsUrl": "https://github.com/openai/openai-node/discussions/217",
+  "tags": ["ai", "sdk", "llm"],
+  "rules": [
+    {
+      "id": "openai-v4-client-constructor",
+      "title": "Instantiate new OpenAI() instead of legacy Configuration and OpenAIApi",
+      "severity": "critical",
+      "summary": "OpenAI Node SDK v4+ removed Configuration and OpenAIApi; construct new OpenAI() directly and call client.responses.create() or client.chat.completions.create().",
+      "dont": "import { Configuration, OpenAIApi } from 'openai';\nconst openai = new OpenAIApi(new Configuration({ apiKey }));",
+      "do": "import OpenAI from 'openai';\nconst openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });",
+      "keywords": ["Configuration", "OpenAIApi", "createChatCompletion"]
+    }
+  ]
+}

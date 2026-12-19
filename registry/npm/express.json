@@ -1,0 +1,30 @@
+{
+  "ecosystem": "npm",
+  "package": "express",
+  "displayName": "Express",
+  "versionRange": ">=5.0.0",
+  "fromVersion": "4.x",
+  "toVersion": "5.x",
+  "docsUrl": "https://expressjs.com/en/guide/migrating-5.html",
+  "tags": ["backend", "nodejs", "http"],
+  "rules": [
+    {
+      "id": "express-v5-named-wildcards",
+      "title": "Name wildcard path parameters (/*splat) instead of bare /*",
+      "severity": "critical",
+      "summary": "Express 5 upgrades path-to-regexp so unnamed wildcards like /* throw a syntax error; use named wildcards like /*splat.",
+      "dont": "app.get('/files/*', handler);",
+      "do": "app.get('/files/*splat', handler);",
+      "keywords": ["path-to-regexp", "wildcard", "/*"]
+    },
+    {
+      "id": "express-v5-removed-methods",
+      "title": "Use app.delete() and res.status(code).send() instead of removed v4 shorthands",
+      "severity": "high",
+      "summary": "Express 5 removed app.del(), res.send(status), and res.json(status, body); always chain res.status(code).",
+      "dont": "app.del('/item/:id', (req, res) => res.json(200, { ok: true }));",
+      "do": "app.delete('/item/:id', (req, res) => res.status(200).json({ ok: true }));",
+      "keywords": ["app.del", "res.send(status)", "res.json"]
+    }
+  ]
+}

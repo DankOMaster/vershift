@@ -1,0 +1,21 @@
+{
+  "ecosystem": "npm",
+  "package": "@anthropic-ai/sdk",
+  "displayName": "Anthropic TypeScript SDK",
+  "versionRange": ">=0.30.0",
+  "fromVersion": "0.10.x",
+  "toVersion": "0.30+",
+  "docsUrl": "https://docs.anthropic.com/en/api/messages",
+  "tags": ["ai", "sdk", "claude"],
+  "rules": [
+    {
+      "id": "anthropic-messages-api",
+      "title": "Use client.messages.create() instead of legacy completions.create()",
+      "severity": "critical",
+      "summary": "The legacy Text Completions API (HUMAN_PROMPT / AI_PROMPT) is deprecated; always use client.messages.create() with structured messages.",
+      "dont": "await anthropic.completions.create({\n  model: 'claude-2.1',\n  prompt: `${Anthropic.HUMAN_PROMPT} Hello ${Anthropic.AI_PROMPT}`,\n  max_tokens_to_sample: 256\n});",
+      "do": "await anthropic.messages.create({\n  model: 'claude-sonnet-4-20250514',\n  max_tokens: 1024,\n  messages: [{ role: 'user', content: 'Hello' }]\n});",
+      "keywords": ["HUMAN_PROMPT", "completions.create", "max_tokens_to_sample"]
+    }
+  ]
+}

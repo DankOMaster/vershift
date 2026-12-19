@@ -1,0 +1,21 @@
+{
+  "ecosystem": "npm",
+  "package": "vitest",
+  "displayName": "Vitest",
+  "versionRange": ">=3.0.0",
+  "fromVersion": "2.x",
+  "toVersion": "3.x",
+  "docsUrl": "https://vitest.dev/guide/migration.html",
+  "tags": ["testing", "typescript", "tooling"],
+  "rules": [
+    {
+      "id": "vitest-v3-projects-config",
+      "title": "Use test.projects in vitest.config.ts instead of separate vitest.workspace.ts",
+      "severity": "medium",
+      "summary": "Vitest 3 consolidates multi-project setups under test.projects inside the main Vite/Vitest config file.",
+      "dont": "// vitest.workspace.ts\nexport default ['packages/*'];",
+      "do": "// vitest.config.ts\nexport default defineConfig({ test: { projects: ['packages/*'] } });",
+      "keywords": ["vitest.workspace", "test.projects"]
+    }
+  ]
+}

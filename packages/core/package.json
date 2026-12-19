@@ -1,0 +1,32 @@
+{
+  "name": "@vershift/core",
+  "version": "0.1.0",
+  "description": "Core dependency scanner, breaking-change matcher, and AGENTS.md/CLAUDE.md generator for vershift.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsx ../../scripts/build-registry.ts && tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "author": "DankOMaster",
+  "homepage": "https://github.com/DankOMaster/vershift#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/DankOMaster/vershift.git",
+    "directory": "packages/core"
+  },
+  "bugs": {
+    "url": "https://github.com/DankOMaster/vershift/issues"
+  },
+  "license": "MIT"
+}

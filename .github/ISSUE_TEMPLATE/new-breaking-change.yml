@@ -1,0 +1,50 @@
+name: Report AI Hallucination / Breaking Change
+description: Suggest a breaking-change rule for a package that AI coding agents keep getting wrong
+title: "[Rule]: <package-name> v<major> — <short summary>"
+labels: ["new-rule", "good first issue"]
+body:
+  - type: dropdown
+    id: ecosystem
+    attributes:
+      label: Ecosystem
+      options:
+        - npm
+        - pypi
+        - cargo
+    validations:
+      required: true
+  - type: input
+    id: package
+    attributes:
+      label: Package name
+      placeholder: e.g. tailwindcss, zod, pydantic
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Affected version range
+      placeholder: e.g. ">=4.0.0"
+    validations:
+      required: true
+  - type: textarea
+    id: old_code
+    attributes:
+      label: What AI agents hallucinate (deprecated/wrong)
+      placeholder: Paste the outdated code AI keeps writing
+    validations:
+      required: true
+  - type: textarea
+    id: new_code
+    attributes:
+      label: What to write instead (current API)
+      placeholder: Paste the correct modern API
+    validations:
+      required: true
+  - type: input
+    id: docs_url
+    attributes:
+      label: Official migration guide / release notes URL
+      placeholder: https://...
+    validations:
+      required: true

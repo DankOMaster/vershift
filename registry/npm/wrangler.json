@@ -1,0 +1,30 @@
+{
+  "ecosystem": "npm",
+  "package": "wrangler",
+  "displayName": "Cloudflare Wrangler",
+  "versionRange": ">=4.0.0",
+  "fromVersion": "3.x",
+  "toVersion": "4.x",
+  "docsUrl": "https://developers.cloudflare.com/workers/wrangler/migration/v4/",
+  "tags": ["cloudflare", "workers", "edge"],
+  "rules": [
+    {
+      "id": "wrangler-v4-jsonc-and-assets",
+      "title": "Use wrangler.jsonc and assets binding instead of legacy [site]",
+      "severity": "high",
+      "summary": "Wrangler v4 prefers wrangler.jsonc, replaces legacy Workers Sites [site] with assets, and uses wrangler types for Env.",
+      "dont": "# wrangler.toml\n[site]\nbucket = \"./public\"",
+      "do": "// wrangler.jsonc\n{\n  \"assets\": { \"directory\": \"./public\", \"binding\": \"ASSETS\" },\n  \"observability\": { \"enabled\": true, \"traces\": { \"enabled\": true } }\n}",
+      "keywords": ["wrangler.toml", "[site]", "assets", "observability"]
+    },
+    {
+      "id": "wrangler-v4-observability-traces",
+      "title": "Enable observability.traces.enabled explicitly for traces",
+      "severity": "medium",
+      "summary": "Setting observability.enabled alone enables logs only; traces require observability.traces.enabled: true.",
+      "dont": "\"observability\": { \"enabled\": true }",
+      "do": "\"observability\": { \"enabled\": true, \"traces\": { \"enabled\": true } }",
+      "keywords": ["observability", "traces", "wrangler.jsonc"]
+    }
+  ]
+}

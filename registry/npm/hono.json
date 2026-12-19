@@ -1,0 +1,30 @@
+{
+  "ecosystem": "npm",
+  "package": "hono",
+  "displayName": "Hono",
+  "versionRange": ">=4.0.0",
+  "fromVersion": "3.x",
+  "toVersion": "4.x",
+  "docsUrl": "https://hono.dev/docs/getting-started/cloudflare-workers",
+  "tags": ["edge", "web-framework", "cloudflare"],
+  "rules": [
+    {
+      "id": "hono-v4-subpath-imports",
+      "title": "Import built-in middleware and helpers from hono/* subpaths",
+      "severity": "medium",
+      "summary": "Hono v4 uses explicit subpath exports (hono/cors, hono/logger, hono/html, hono/http-exception) for optimal edge bundle sizes.",
+      "dont": "import { cors, HTTPException } from 'hono';",
+      "do": "import { Hono } from 'hono';\nimport { cors } from 'hono/cors';\nimport { HTTPException } from 'hono/http-exception';",
+      "keywords": ["hono/cors", "HTTPException", "middleware"]
+    },
+    {
+      "id": "hono-v4-typed-env-bindings",
+      "title": "Type Cloudflare bindings via Hono<{ Bindings: Env }>",
+      "severity": "medium",
+      "summary": "Pass the Wrangler-generated Env interface to Hono<{ Bindings: Env }> instead of casting c.env as any.",
+      "dont": "const app = new Hono();\napp.get('/', (c) => (c.env as any).DB.prepare('SELECT 1'));",
+      "do": "const app = new Hono<{ Bindings: Env }>();\napp.get('/', (c) => c.env.DB.prepare('SELECT 1'));",
+      "keywords": ["Bindings", "Env", "c.env"]
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "ecosystem": "npm",
+  "package": "eslint",
+  "displayName": "ESLint",
+  "versionRange": ">=9.0.0",
+  "fromVersion": "8.x",
+  "toVersion": "9.x",
+  "docsUrl": "https://eslint.org/docs/latest/use/migrate-to-9.0.0",
+  "tags": ["linting", "tooling", "javascript"],
+  "rules": [
+    {
+      "id": "eslint-v9-flat-config",
+      "title": "Use eslint.config.js flat config instead of .eslintrc.*",
+      "severity": "critical",
+      "summary": "ESLint v9 uses flat config (eslint.config.js/mjs/ts) by default and ignores legacy .eslintrc.json files.",
+      "dont": "// .eslintrc.json (ignored by default in ESLint 9)\n{\n  \"extends\": [\"eslint:recommended\"]\n}",
+      "do": "// eslint.config.mjs\nimport js from '@eslint/js';\nexport default [js.configs.recommended, { ignores: ['dist/**'] }];",
+      "keywords": [".eslintrc", "eslint.config.js", "flat config"]
+    }
+  ]
+}

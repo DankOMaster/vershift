@@ -1,0 +1,39 @@
+{
+  "ecosystem": "npm",
+  "package": "react",
+  "displayName": "React",
+  "versionRange": ">=19.0.0",
+  "fromVersion": "18.x",
+  "toVersion": "19.x",
+  "docsUrl": "https://react.dev/blog/2024/04/25/react-19-upgrade-guide",
+  "tags": ["frontend", "ui", "components"],
+  "rules": [
+    {
+      "id": "react-19-ref-as-prop",
+      "title": "Accept ref as a regular prop instead of wrapping in forwardRef",
+      "severity": "high",
+      "summary": "React 19 passes ref directly in props for function components; forwardRef is deprecated.",
+      "dont": "const Input = forwardRef<HTMLInputElement, Props>((props, ref) => (\n  <input ref={ref} {...props} />\n));",
+      "do": "function Input({ ref, ...props }: Props & { ref?: React.Ref<HTMLInputElement> }) {\n  return <input ref={ref} {...props} />;\n}",
+      "keywords": ["forwardRef", "ref"]
+    },
+    {
+      "id": "react-19-context-provider",
+      "title": "Render <Context> directly instead of <Context.Provider>",
+      "severity": "medium",
+      "summary": "In React 19 you can render <ThemeContext value={...}> directly without .Provider.",
+      "dont": "<ThemeContext.Provider value=\"dark\">{children}</ThemeContext.Provider>",
+      "do": "<ThemeContext value=\"dark\">{children}</ThemeContext>",
+      "keywords": ["Context.Provider", "createContext"]
+    },
+    {
+      "id": "react-19-use-action-state",
+      "title": "Use useActionState from 'react' instead of useFormState from 'react-dom'",
+      "severity": "critical",
+      "summary": "ReactDOM.useFormState was renamed to React.useActionState and returns [state, formAction, isPending].",
+      "dont": "import { useFormState } from 'react-dom';\nconst [state, action] = useFormState(submitFn, initialState);",
+      "do": "import { useActionState } from 'react';\nconst [state, action, isPending] = useActionState(submitFn, initialState);",
+      "keywords": ["useFormState", "useActionState"]
+    }
+  ]
+}

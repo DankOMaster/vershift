@@ -1,0 +1,30 @@
+{
+  "ecosystem": "npm",
+  "package": "prisma",
+  "displayName": "Prisma ORM",
+  "versionRange": ">=6.0.0",
+  "fromVersion": "5.x",
+  "toVersion": "6.x",
+  "docsUrl": "https://www.prisma.io/docs/orm/more/upgrade-guides/upgrading-versions/upgrading-to-prisma-6",
+  "tags": ["database", "orm", "typescript"],
+  "rules": [
+    {
+      "id": "prisma-v6-uint8array-bytes",
+      "title": "Use Uint8Array instead of Node.js Buffer for Bytes fields",
+      "severity": "high",
+      "summary": "Prisma 6 types Bytes fields as Uint8Array instead of Buffer for runtime portability across Node, Deno, and Cloudflare Workers.",
+      "dont": "await prisma.file.create({ data: { content: Buffer.from('hello') } });",
+      "do": "await prisma.file.create({ data: { content: new TextEncoder().encode('hello') } });",
+      "keywords": ["Buffer", "Uint8Array", "Bytes"]
+    },
+    {
+      "id": "prisma-v6-notfounderror-removed",
+      "title": "Catch PrismaClientKnownRequestError with code P2025 instead of NotFoundError",
+      "severity": "high",
+      "summary": "Prisma 6 removed NotFoundError and rejectOnNotFound; handle Prisma.PrismaClientKnownRequestError with err.code === 'P2025'.",
+      "dont": "if (err instanceof Prisma.NotFoundError) { ... }",
+      "do": "if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === 'P2025') { ... }",
+      "keywords": ["NotFoundError", "rejectOnNotFound", "P2025"]
+    }
+  ]
+}

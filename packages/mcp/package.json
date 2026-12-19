@@ -1,0 +1,30 @@
+{
+  "name": "@vershift/mcp",
+  "version": "0.1.0",
+  "description": "Local stdio Model Context Protocol (MCP) server for vershift breaking-change guardrails.",
+  "type": "module",
+  "bin": {
+    "vershift-mcp": "./dist/index.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "dependencies": {
+    "@vershift/core": "0.1.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "author": "DankOMaster",
+  "homepage": "https://github.com/DankOMaster/vershift#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/DankOMaster/vershift.git",
+    "directory": "packages/mcp"
+  },
+  "bugs": {
+    "url": "https://github.com/DankOMaster/vershift/issues"
+  },
+  "license": "MIT"
+}

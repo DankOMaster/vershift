@@ -1,0 +1,40 @@
+{
+  "name": "vershift",
+  "version": "0.1.0",
+  "description": "Stop AI coding agents from writing outdated code. Scan dependencies and inject live breaking-change rules into AGENTS.md / CLAUDE.md.",
+  "type": "module",
+  "bin": {
+    "vershift": "./dist/cli.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "dependencies": {
+    "@vershift/core": "0.1.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "keywords": [
+    "ai",
+    "mcp",
+    "claude",
+    "cursor",
+    "agents",
+    "breaking-changes",
+    "migration",
+    "cli"
+  ],
+  "author": "DankOMaster",
+  "homepage": "https://github.com/DankOMaster/vershift#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/DankOMaster/vershift.git",
+    "directory": "packages/cli"
+  },
+  "bugs": {
+    "url": "https://github.com/DankOMaster/vershift/issues"
+  },
+  "license": "MIT"
+}

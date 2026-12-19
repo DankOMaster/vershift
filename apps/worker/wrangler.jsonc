@@ -1,0 +1,40 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "vershift",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-18",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": {
+    "enabled": true,
+    "logs": {
+      "enabled": true,
+      "head_sampling_rate": 1
+    },
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 0.1
+    }
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "vershift-db",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "triggers": {
+    "crons": ["0 */6 * * *"]
+  },
+  "vars": {
+    "SITE_URL": "https://vershift.workers.dev",
+    "X402_ENFORCE": "false",
+    "X402_NETWORK": "eip155:8453",
+    "X402_ASSET": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+    "X402_FACILITATOR_URL": "https://x402.org/facilitator",
+    "X402_PAY_TO": "0x0000000000000000000000000000000000000000",
+    "X402_PRICE_AUDIT_USD": "0.002",
+    "X402_PRICE_DIFF_USD": "0.001",
+    "X402_PRICE_MCP_USD": "0.001"
+  }
+}

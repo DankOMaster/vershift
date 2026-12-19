@@ -1,0 +1,28 @@
+{
+  "name": "vershift-monorepo",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Live breaking-change & API migration radar for AI coding agents (CLI, MCP, and Cloudflare Edge x402 API).",
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build": "npm run build --workspace=@vershift/core && npm run build --workspace=vershift && npm run build --workspace=@vershift/mcp",
+    "test": "vitest run",
+    "validate:registry": "tsx scripts/validate-registry.ts",
+    "dev:worker": "npm run dev --workspace=@vershift/worker",
+    "types:worker": "npm run types --workspace=@vershift/worker",
+    "typecheck": "npm run typecheck --workspace=@vershift/core && npm run typecheck --workspace=vershift && npm run typecheck --workspace=@vershift/mcp && npm run typecheck --workspace=@vershift/worker"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2",
+    "vitest": "^3.0.8"
+  },
+  "license": "MIT"
+}

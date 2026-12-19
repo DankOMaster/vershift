@@ -1,0 +1,21 @@
+{
+  "ecosystem": "pypi",
+  "package": "fastapi",
+  "displayName": "FastAPI",
+  "versionRange": ">=0.110.0",
+  "fromVersion": "0.95.x",
+  "toVersion": "0.110+",
+  "docsUrl": "https://fastapi.tiangolo.com/advanced/events/",
+  "tags": ["python", "api", "backend"],
+  "rules": [
+    {
+      "id": "fastapi-lifespan-context-manager",
+      "title": "Use lifespan async context manager instead of deprecated @app.on_event()",
+      "severity": "high",
+      "summary": "@app.on_event('startup'/'shutdown') is deprecated; pass an @asynccontextmanager lifespan function to FastAPI(lifespan=lifespan).",
+      "dont": "@app.on_event('startup')\nasync def startup():\n    await db.connect()",
+      "do": "@asynccontextmanager\nasync def lifespan(app: FastAPI):\n    await db.connect()\n    yield\n    await db.disconnect()\n\napp = FastAPI(lifespan=lifespan)",
+      "keywords": ["on_event", "startup", "shutdown", "lifespan"]
+    }
+  ]
+}

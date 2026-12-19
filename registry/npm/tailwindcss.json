@@ -1,0 +1,39 @@
+{
+  "ecosystem": "npm",
+  "package": "tailwindcss",
+  "displayName": "Tailwind CSS",
+  "versionRange": ">=4.0.0",
+  "fromVersion": "3.x",
+  "toVersion": "4.x",
+  "docsUrl": "https://tailwindcss.com/docs/upgrade-guide",
+  "tags": ["css", "styling", "frontend"],
+  "rules": [
+    {
+      "id": "tailwind-v4-css-import",
+      "title": "Use @import \"tailwindcss\" instead of @tailwind directives",
+      "severity": "critical",
+      "summary": "Tailwind v4 replaces @tailwind base/components/utilities directives with a single @import \"tailwindcss\" statement.",
+      "dont": "@tailwind base;\n@tailwind components;\n@tailwind utilities;",
+      "do": "@import \"tailwindcss\";",
+      "keywords": ["@tailwind", "globals.css", "postcss"]
+    },
+    {
+      "id": "tailwind-v4-theme-directive",
+      "title": "Configure design tokens in CSS with @theme instead of tailwind.config.js",
+      "severity": "high",
+      "summary": "Tailwind v4 is CSS-first; define colors, fonts, and spacing in @theme blocks rather than creating a JS config file.",
+      "dont": "// tailwind.config.js\nexport default {\n  theme: { extend: { colors: { brand: '#6366f1' } } }\n};",
+      "do": "@import \"tailwindcss\";\n@theme {\n  --color-brand: #6366f1;\n}",
+      "keywords": ["tailwind.config.js", "@theme", "theme"]
+    },
+    {
+      "id": "tailwind-v4-renamed-utilities",
+      "title": "Use renamed scale and gradient utilities (shadow-xs, rounded-xs, bg-linear-to-*)",
+      "severity": "medium",
+      "summary": "v4 renamed shadow-sm -> shadow-xs, rounded-sm -> rounded-xs, outline-none -> outline-hidden, and bg-gradient-to-* -> bg-linear-to-*.",
+      "dont": "<div class=\"shadow-sm rounded-sm bg-gradient-to-r from-indigo-500 to-cyan-500 outline-none\" />",
+      "do": "<div class=\"shadow-xs rounded-xs bg-linear-to-r from-indigo-500 to-cyan-500 outline-hidden\" />",
+      "keywords": ["bg-gradient-to", "shadow-sm", "rounded-sm", "outline-none"]
+    }
+  ]
+}

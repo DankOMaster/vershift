@@ -1,0 +1,21 @@
+{
+  "ecosystem": "npm",
+  "package": "drizzle-orm",
+  "displayName": "Drizzle ORM",
+  "versionRange": ">=0.36.0",
+  "fromVersion": "0.30.x",
+  "toVersion": "0.36+",
+  "docsUrl": "https://orm.drizzle.team/docs/indexes-constraints",
+  "tags": ["database", "orm", "sql", "typescript"],
+  "rules": [
+    {
+      "id": "drizzle-extra-config-array",
+      "title": "Return an array from the table extraConfig callback instead of an object",
+      "severity": "high",
+      "summary": "Modern Drizzle table definitions expect an array of indexes/constraints from the third callback argument instead of a keyed object.",
+      "dont": "export const users = sqliteTable('users', {\n  id: text('id').primaryKey(),\n  email: text('email').notNull()\n}, (t) => ({\n  emailIdx: uniqueIndex('email_idx').on(t.email)\n}));",
+      "do": "export const users = sqliteTable('users', {\n  id: text('id').primaryKey(),\n  email: text('email').notNull()\n}, (t) => [\n  uniqueIndex('email_idx').on(t.email)\n]);",
+      "keywords": ["sqliteTable", "pgTable", "uniqueIndex", "index"]
+    }
+  ]
+}

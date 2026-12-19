@@ -1,0 +1,30 @@
+{
+  "ecosystem": "npm",
+  "package": "next",
+  "displayName": "Next.js",
+  "versionRange": ">=15.0.0",
+  "fromVersion": "14.x",
+  "toVersion": "15.x / 16.x",
+  "docsUrl": "https://nextjs.org/docs/app/guides/upgrading/version-15",
+  "tags": ["fullstack", "react", "ssr"],
+  "rules": [
+    {
+      "id": "next-15-async-request-apis",
+      "title": "Await params, searchParams, cookies(), and headers()",
+      "severity": "critical",
+      "summary": "In Next.js 15+, params, searchParams, cookies(), headers(), and draftMode() are asynchronous Promises and must be awaited.",
+      "dont": "export default function Page({ params }: { params: { slug: string } }) {\n  const cookieStore = cookies();\n  return <h1>{params.slug}</h1>;\n}",
+      "do": "export default async function Page({ params }: { params: Promise<{ slug: string }> }) {\n  const { slug } = await params;\n  const cookieStore = await cookies();\n  return <h1>{slug}</h1>;\n}",
+      "keywords": ["params", "searchParams", "cookies()", "headers()"]
+    },
+    {
+      "id": "next-15-fetch-no-default-cache",
+      "title": "Opt in explicitly to fetch caching (no longer cached by default)",
+      "severity": "high",
+      "summary": "Next.js 15+ no longer caches fetch() or GET Route Handlers by default; pass cache: 'force-cache' when caching is desired.",
+      "dont": "// Assumed cached by default in Next 14\nconst res = await fetch('https://api.example.com/posts');",
+      "do": "// Explicitly opt into caching in Next 15+\nconst res = await fetch('https://api.example.com/posts', { cache: 'force-cache' });",
+      "keywords": ["fetch", "force-cache", "GET route handler"]
+    }
+  ]
+}

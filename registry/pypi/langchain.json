@@ -1,0 +1,21 @@
+{
+  "ecosystem": "pypi",
+  "package": "langchain",
+  "displayName": "LangChain",
+  "versionRange": ">=0.3.0",
+  "fromVersion": "0.1.x",
+  "toVersion": "0.3+",
+  "docsUrl": "https://python.langchain.com/docs/versions/v0_3/",
+  "tags": ["python", "ai", "agents"],
+  "rules": [
+    {
+      "id": "langchain-partner-packages-and-lcel",
+      "title": "Import models from partner packages (langchain_openai) and compose with LCEL instead of LLMChain",
+      "severity": "critical",
+      "summary": "LangChain 0.3+ splits providers into partner packages (langchain_openai, langchain_anthropic) and replaces LLMChain with Runnable pipes (prompt | llm).",
+      "dont": "from langchain.chat_models import ChatOpenAI\nfrom langchain.chains import LLMChain\nchain = LLMChain(llm=ChatOpenAI(), prompt=prompt)",
+      "do": "from langchain_openai import ChatOpenAI\nchain = prompt | ChatOpenAI(model='gpt-4o-mini')",
+      "keywords": ["LLMChain", "langchain.chat_models", "LCEL"]
+    }
+  ]
+}

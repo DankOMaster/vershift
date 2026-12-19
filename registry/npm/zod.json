@@ -1,0 +1,48 @@
+{
+  "ecosystem": "npm",
+  "package": "zod",
+  "displayName": "Zod",
+  "versionRange": ">=4.0.0",
+  "fromVersion": "3.x",
+  "toVersion": "4.x",
+  "docsUrl": "https://zod.dev/v4/changelog",
+  "tags": ["validation", "typescript", "schema"],
+  "rules": [
+    {
+      "id": "zod-v4-top-level-string-formats",
+      "title": "Prefer top-level z.email(), z.url(), z.uuid() over chained string methods",
+      "severity": "high",
+      "summary": "Zod v4 promotes string format validators like email, url, and uuid to top-level functions for better tree-shaking.",
+      "dont": "const Email = z.string().email();\nconst Id = z.string().uuid();",
+      "do": "const Email = z.email();\nconst Id = z.uuid();",
+      "keywords": ["z.string().email", "z.string().uuid", "z.string().url"]
+    },
+    {
+      "id": "zod-v4-error-option",
+      "title": "Use unified { error } option instead of invalid_type_error / required_error",
+      "severity": "critical",
+      "summary": "Zod v4 replaces message, invalid_type_error, and required_error options with a single error parameter.",
+      "dont": "z.string({\n  required_error: 'Name is required',\n  invalid_type_error: 'Must be a string'\n});",
+      "do": "z.string({\n  error: (issue) => issue.input === undefined ? 'Name is required' : 'Must be a string'\n});",
+      "keywords": ["required_error", "invalid_type_error", "errorMap"]
+    },
+    {
+      "id": "zod-v4-treeify-error",
+      "title": "Use z.treeifyError() instead of deprecated error.format()",
+      "severity": "medium",
+      "summary": "error.format() and error.flatten() are deprecated in Zod v4 in favor of z.treeifyError(err) and z.flattenError(err).",
+      "dont": "const formatted = result.error.format();",
+      "do": "const formatted = z.treeifyError(result.error);",
+      "keywords": [".format()", ".flatten()", "treeifyError"]
+    },
+    {
+      "id": "zod-v4-record-two-args",
+      "title": "Pass both key and value schemas to z.record()",
+      "severity": "critical",
+      "summary": "Single-argument z.record(valueSchema) was removed in Zod v4; pass z.record(z.string(), valueSchema).",
+      "dont": "const Scores = z.record(z.number());",
+      "do": "const Scores = z.record(z.string(), z.number());",
+      "keywords": ["z.record"]
+    }
+  ]
+}

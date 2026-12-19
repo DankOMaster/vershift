@@ -1,0 +1,30 @@
+{
+  "ecosystem": "npm",
+  "package": "vite",
+  "displayName": "Vite",
+  "versionRange": ">=6.0.0",
+  "fromVersion": "5.x",
+  "toVersion": "6.x",
+  "docsUrl": "https://vite.dev/guide/migration.html",
+  "tags": ["bundler", "tooling", "frontend"],
+  "rules": [
+    {
+      "id": "vite-v6-sass-modern-api",
+      "title": "Use Sass modern compiler API (default in Vite 6) instead of legacy JS API",
+      "severity": "medium",
+      "summary": "Vite 6 defaults to Sass's modern API; remove legacy api: 'legacy' overrides and update Sass imports from @import to @use.",
+      "dont": "css: { preprocessorOptions: { scss: { api: 'legacy' } } }",
+      "do": "// Modern Sass API is default in Vite 6; use @use in .scss files\ncss: { preprocessorOptions: { scss: {} } }",
+      "keywords": ["scss", "sass", "preprocessorOptions"]
+    },
+    {
+      "id": "vite-v6-resolve-conditions",
+      "title": "Spread defaultClientConditions when customizing resolve.conditions",
+      "severity": "high",
+      "summary": "In Vite 6, setting resolve.conditions replaces defaults rather than appending; spread defaultClientConditions from 'vite'.",
+      "dont": "resolve: { conditions: ['custom-condition'] }",
+      "do": "import { defaultClientConditions } from 'vite';\nresolve: { conditions: [...defaultClientConditions, 'custom-condition'] }",
+      "keywords": ["resolve.conditions", "defaultClientConditions"]
+    }
+  ]
+}

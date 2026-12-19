@@ -1,0 +1,30 @@
+{
+  "ecosystem": "npm",
+  "package": "svelte",
+  "displayName": "Svelte",
+  "versionRange": ">=5.0.0",
+  "fromVersion": "4.x",
+  "toVersion": "5.x",
+  "docsUrl": "https://svelte.dev/docs/svelte/v5-migration-guide",
+  "tags": ["frontend", "compiler", "ui"],
+  "rules": [
+    {
+      "id": "svelte-5-runes",
+      "title": "Use $state, $derived, $effect, and $props runes instead of export let and $:",
+      "severity": "critical",
+      "summary": "Svelte 5 replaces implicit let reactivity, export let props, and $: reactive statements with explicit runes.",
+      "dont": "<script>\n  export let initial = 0;\n  let count = initial;\n  $: doubled = count * 2;\n</script>",
+      "do": "<script>\n  let { initial = 0 } = $props();\n  let count = $state(initial);\n  let doubled = $derived(count * 2);\n</script>",
+      "keywords": ["export let", "$:", "$state", "$props", "$derived"]
+    },
+    {
+      "id": "svelte-5-event-attributes-and-snippets",
+      "title": "Use onclick={fn} and {@render children()} instead of on:click and <slot />",
+      "severity": "high",
+      "summary": "Svelte 5 replaces on:event directives with standard DOM event attributes and replaces <slot /> with snippet rendering.",
+      "dont": "<button on:click={increment}><slot /></button>",
+      "do": "<button onclick={increment}>{@render children?.()}</button>",
+      "keywords": ["on:click", "<slot", "@render"]
+    }
+  ]
+}
